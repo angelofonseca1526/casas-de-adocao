@@ -7,17 +7,17 @@
 //   E37 (etapa 5)  o toque no cartão abre o Detalhe; este arquivo vai para app/(abas)/
 //   E38 (etapa 6)  o botão Cadastrar casa
 //   E39 (etapa 7)  carregando, erro, acessibilidade e duas colunas em tela larga
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text } from 'react-native';
+import { Tela } from '@/components/ui';
 
 export default function Inicio() {
   return (
-    <View style={estilos.tela}>
+    <Tela rolar>
       <Text style={estilos.titulo}>Casas de adoção</Text>
-    </View>
+    </Tela>
   );
 }
 
 const estilos = StyleSheet.create({
-  tela: { flex: 1 },
   titulo: { fontSize: 24, fontWeight: 'bold' },
 });
