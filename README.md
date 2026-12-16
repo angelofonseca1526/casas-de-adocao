@@ -14,6 +14,18 @@ npx expo start
 Abra o app Expo Go no celular e leia o QR code que aparece no terminal. O celular e o computador
 precisam estar na mesma rede Wi-Fi. Se o QR code não abrir, rode `npx expo start --tunnel`.
 
+No PowerShell do Windows, se `npx` for bloqueado pela política de execução, use `npx.cmd` no lugar
+de `npx`, por exemplo: `npx.cmd expo start`.
+
+Para abrir o app no navegador, rode `npm run web`. Para gerar e validar a versão web, rode:
+
+```bash
+npx expo export --platform web
+```
+
+No PowerShell do Windows, use `npx.cmd expo export --platform web`. Os arquivos gerados ficam em
+`dist/`, que é ignorada pelo Git.
+
 Antes do primeiro commit, crie o arquivo `.gitignore` com estas linhas (o zip do kit não traz
 arquivos que começam com ponto):
 
