@@ -6,7 +6,7 @@ App para encontrar casas de adoção de cães e gatos, feito no curso Programado
 npm install e npx expo start; abra no Expo Go (SDK 58).
 
 ## O que eu fiz
-O componente CartaoCasa, as telas Início, Detalhe e Cadastro e a minha cor primária.
+O componente CartaoCasa, as telas Início, Detalhe e Cadastro, a remoção de casas e a minha cor primária.
 
 ## Prints
 ![Início no tema claro](docs/inicio-claro.png)
@@ -17,5 +17,6 @@ O componente CartaoCasa, as telas Início, Detalhe e Cadastro e a minha cor prim
 ## Os dados
 
 `src/data/casas.js` tem as 12 casas do curso. Não mude os dados: a correção confere a tela com eles.
-As casas que você cadastrar ficam na memória e somem quando o app recarrega.
+As casas cadastradas e removidas ficam salvas no aparelho e continuam lá após fechar e abrir o app.
+No navegador, elas ficam salvas localmente e também continuam após atualizar a página.
 # casas-de-adocao

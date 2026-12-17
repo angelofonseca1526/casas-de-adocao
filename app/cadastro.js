@@ -45,25 +45,29 @@ export default function Cadastro() {
     return Object.keys(novosErros).length === 0;
   }
 
-  function cadastrar() {
+  async function cadastrar() {
     if (!validar()) return;
 
-    adicionarCasa({
-      nome: nome.trim(),
-      bairro: bairro.trim(),
-      cidade: cidade.trim(),
-      telefone: telefone.trim(),
-      aceita,
-      capacidade: Number(capacidade),
-      ocupacao: Number(ocupacao),
-    });
+    try {
+      await adicionarCasa({
+        nome: nome.trim(),
+        bairro: bairro.trim(),
+        cidade: cidade.trim(),
+        telefone: telefone.trim(),
+        aceita,
+        capacidade: Number(capacidade),
+        ocupacao: Number(ocupacao),
+      });
 
-    Alert.alert('Casa cadastrada', `${nome.trim()} foi adicionada à lista.`);
-    router.back();
+      Alert.alert('Casa cadastrada', `${nome.trim()} foi adicionada à lista.`);
+      router.back();
+    } catch (problema) {
+      Alert.alert('Não foi possível cadastrar', problema.message);
+    }
   }
 
   return (
-    <Tela rolar comCabecalho>
+    <Tela rolar comCabecalho style={estilos.formulario}>
       <Campo
         rotulo="Nome da casa"
         value={nome}
@@ -121,5 +125,10 @@ export default function Cadastro() {
 }
 
 const estilos = StyleSheet.create({
+  formulario: {
+    width: '100%',
+    maxWidth: 560,
+    alignSelf: 'center',
+  },
   acoes: { marginTop: espaco.sm },
 });

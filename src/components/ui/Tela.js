@@ -20,6 +20,7 @@ export default function Tela({ children, rolar = false, comCabecalho = false, st
       {rolar ? (
         <KeyboardAvoidingView behavior="padding" style={estilos.tela}>
           <ScrollView
+            style={estilos.tela}
             contentContainerStyle={[estilos.conteudo, estilos.rolando, style]}
             keyboardShouldPersistTaps="handled"
           >

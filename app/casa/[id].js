@@ -1,7 +1,9 @@
-import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
+import { useState } from 'react';
+import { Alert, Image, Pressable, StyleSheet, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { Link, Stack, useLocalSearchParams } from 'expo-router';
+import { Link, Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import {
+  Botao,
   Cartao,
   EstadoVazio,
   LinhaInfo,
@@ -12,13 +14,15 @@ import { espaco, fonte, raio, useTema } from '@/theme';
 
 export default function DetalheCasa() {
   const { id } = useLocalSearchParams();
-  const { casas } = useCasas();
+  const { casas, removerCasa } = useCasas();
   const { cores } = useTema();
+  const router = useRouter();
+  const [confirmandoExclusao, setConfirmandoExclusao] = useState(false);
   const casa = casas.find((item) => item.id === Number(id));
 
   if (!casa) {
     return (
-      <Tela rolar comCabecalho>
+      <Tela rolar comCabecalho style={estilos.conteudo}>
         <EstadoVazio
           icone="paw-outline"
           titulo="Casa não encontrada"
@@ -32,6 +36,25 @@ export default function DetalheCasa() {
   const outrasCasas = casas.filter(
     (item) => item.id !== casa.id && item.cidade === casa.cidade
   );
+
+  async function apagarCasa() {
+    let removida;
+    try {
+      removida = await removerCasa(casa.id);
+    } catch (problema) {
+      Alert.alert('Não foi possível apagar', problema.message);
+      setConfirmandoExclusao(false);
+      return;
+    }
+
+    if (!removida) {
+      Alert.alert('Não foi possível apagar', 'Esta casa não está mais na lista.');
+      setConfirmandoExclusao(false);
+      return;
+    }
+
+    router.replace('/');
+  }
 
   return (
     <Tela rolar comCabecalho>
@@ -98,11 +121,46 @@ export default function DetalheCasa() {
           ))
         )}
       </Cartao>
+
+      {confirmandoExclusao ? (
+        <Cartao titulo="Confirmar exclusão">
+          <Text style={[estilos.confirmacao, { color: cores.texto }]}>
+            Apagar {casa.nome}? Esta ação não pode ser desfeita.
+          </Text>
+          <View style={estilos.acoesExclusao}>
+            <Botao
+              titulo="Cancelar"
+              variante="secundaria"
+              onPress={() => setConfirmandoExclusao(false)}
+              style={estilos.botaoExclusao}
+            />
+            <Botao
+              titulo="Apagar"
+              icone="trash-outline"
+              variante="perigo"
+              onPress={apagarCasa}
+              style={estilos.botaoExclusao}
+            />
+          </View>
+        </Cartao>
+      ) : (
+        <Botao
+          titulo="Apagar casa"
+          icone="trash-outline"
+          variante="perigo"
+          onPress={() => setConfirmandoExclusao(true)}
+        />
+      )}
     </Tela>
   );
 }
 
 const estilos = StyleSheet.create({
+  conteudo: {
+    width: '100%',
+    maxWidth: 760,
+    alignSelf: 'center',
+  },
   foto: {
     width: '100%',
     height: 220,
@@ -138,4 +196,14 @@ const estilos = StyleSheet.create({
     fontWeight: 'bold',
   },
   apertado: { opacity: 0.6 },
+  confirmacao: {
+    fontSize: fonte.corpo,
+  },
+  acoesExclusao: {
+    flexDirection: 'row',
+    gap: espaco.sm,
+  },
+  botaoExclusao: {
+    flex: 1,
+  },
 });

@@ -8,8 +8,13 @@
 //   erro               a mensagem de erro, ou null quando deu certo
 //   recarregar()       busca a lista de novo no servidor
 //   adicionarCasa(dados) cadastra uma casa nova no começo da lista e devolve a casa, já com id
+//   removerCasa(id)    remove uma casa da lista e do armazenamento
 import { createContext, useContext, useEffect, useState } from 'react';
-import { carregarCasas, salvarCasa } from './servidor';
+import {
+  carregarCasas,
+  removerCasa as removerCasaSalva,
+  salvarCasa,
+} from './servidor';
 
 const CasasContext = createContext(null);
 
@@ -47,13 +52,28 @@ export function CasasProvider({ children }) {
     return buscar();
   }
 
-  function adicionarCasa(dados) {
-    const nova = salvarCasa(dados);
-    setCasas([nova, ...casas]);
+  async function adicionarCasa(dados) {
+    const nova = await salvarCasa(dados);
+    setCasas((atuais) => [nova, ...atuais]);
     return nova;
   }
 
-  const valor = { casas, carregando, atualizando, erro, recarregar, adicionarCasa };
+  async function removerCasa(id) {
+    const removida = await removerCasaSalva(id);
+    if (!removida) return false;
+    setCasas((atuais) => atuais.filter((casa) => casa.id !== id));
+    return true;
+  }
+
+  const valor = {
+    casas,
+    carregando,
+    atualizando,
+    erro,
+    recarregar,
+    adicionarCasa,
+    removerCasa,
+  };
   return <CasasContext.Provider value={valor}>{children}</CasasContext.Provider>;
 }
 

@@ -89,6 +89,7 @@ export default function Inicio() {
         <EstadoErro mensagem={erro} onTentarDeNovo={recarregar} />
       ) : (
         <FlatList
+          style={estilos.flatList}
           data={casasFiltradas}
           key={duasColunas ? 'duas-colunas' : 'uma-coluna'}
           numColumns={duasColunas ? 2 : 1}
@@ -132,6 +133,7 @@ const estilos = StyleSheet.create({
     gap: espaco.sm,
   },
   cabecalho: { gap: espaco.md, paddingBottom: espaco.md },
+  flatList: { flex: 1, width: '100%' },
   tituloArea: {
     flex: 1,
   },
