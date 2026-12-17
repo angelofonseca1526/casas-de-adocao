@@ -14,7 +14,7 @@ export const cores = {
     borda: '#e2dbd1', // contornos e divisórias
     texto: '#1f1a14', // texto principal
     textoSuave: '#5c5348', // texto de apoio (bairro, rótulos)
-    primaria: '#0f766e', // a cor do app: botões, links e destaques
+    primaria: '#1d4ed8', // a cor do app: botões, links e destaques
     sobreCor: '#ffffff', // texto em cima de uma cor forte (botão, selo)
     sucesso: '#15803d',
     alerta: '#b45309',
@@ -26,7 +26,7 @@ export const cores = {
     borda: '#3d362f',
     texto: '#f4efe8',
     textoSuave: '#b8ad9f',
-    primaria: '#5eead4',
+    primaria: '#93c5fd',
     sobreCor: '#15120f',
     sucesso: '#4ade80',
     alerta: '#fbbf24',

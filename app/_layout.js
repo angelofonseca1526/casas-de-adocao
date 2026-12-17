@@ -15,9 +15,9 @@ function Pilha() {
     <>
       <StatusBar style={escuro ? 'light' : 'dark'} />
       <Stack screenOptions={opcoesDaPilha(cores)}>
-        {/* E37 (etapa 5): troque a linha "index" por (abas) e acrescente casa/[id] */}
-        <Stack.Screen name="index" options={{ headerShown: false }} />
+        <Stack.Screen name="(abas)" options={{ headerShown: false }} />
         <Stack.Screen name="cadastro" options={{ title: 'Nova casa' }} />
+        <Stack.Screen name="casa/[id]" options={{ title: 'Casa' }} />
       </Stack>
     </>
   );

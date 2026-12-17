@@ -12,4 +12,3 @@ export { default as EstadoVazio } from './EstadoVazio';
 export { default as LinhaInfo } from './LinhaInfo';
 export { default as Opcoes } from './Opcoes';
 export { default as Tela } from './Tela';
-export { default as CartaoCasa } from './CartaoCasa';
